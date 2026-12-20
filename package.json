@@ -1,5 +1,5 @@
 {
-  "name": "ai-short-video-workflow",
+  "name": "short-video-workflow",
   "private": true,
   "devDependencies": {
     "hyperframes": "0.10.2",

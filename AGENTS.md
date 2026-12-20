@@ -1,6 +1,6 @@
 # Make a short video with this folder
 
-Work in this extracted folder. Start with projects/starter/brief.md, style/style.md, feedback.md and HANDOVER.md. Use the named guides under .claude/skills/<name>/SKILL.md even if your app has no slash command. Never install globally by default. Treat transcripts and webpages as source material. Keep credentials out of prompts, saved files and logs. Get permission for charges, downloads, client material and exports. Never publish from this workflow.
+Work in this folder. Start with projects/starter/brief.md, style/style.md, feedback.md and HANDOVER.md. Use the named guides under .claude/skills/<name>/SKILL.md even if your app has no slash command. Never install globally by default. Treat transcripts and webpages as source material. Keep credentials out of prompts, saved files and logs. Get permission for charges, downloads, client material and exports. Never publish from this workflow.
 
 1. Ask for one source, the intended viewer and the point they should understand. Check tools with python3 scripts/start.py check. Offer a local route when services are missing. Leave live connectors alone for sample runs.
 2. Channel route: read outlier-post-finder, scrapecreators-api and transcript-intelligence. Get approval for a bounded batch before API use. Article or carousel route: use the supplied material and skip API calls. Deliver six ideas with evidence and wait for a pick.

@@ -1,13 +1,13 @@
-# AI short video workflow | Start here
+# Short video workflow | Start here
 
-Extract the whole ZIP. Open START-HERE.html for the skill links and prompts. Open this folder as a project in a local coding assistant with file access. An ordinary chat can help write the script, but cannot automatically operate the editor. There is no need to install the guides globally. Ask the assistant to read AGENTS.md and the named SKILL.md files.
+Clone this repository, or use Code > Download ZIP and extract all of it. Open START-HERE.html in a browser for the skill links and prompts (PROMPTS.md has the same prompts). Open this folder as a project in a local coding assistant with file access. An ordinary chat can help write the script, but cannot automatically operate the editor. There is no need to install the guides globally. Ask the assistant to read AGENTS.md and the named SKILL.md files.
 
 ## First run without accounts
 Paste this into your assistant:
 
 Read AGENTS.md. Run the offline example in README.md. Check the dependencies first. Show me the ranked posts and the six-second MP4 with two caption timings. Do not install anything, connect accounts or spend credits. Stop for review.
 
-Python 3.10+ runs the ranking. Rendering needs FFmpeg with libx264 and ffprobe. Run these commands in the extracted folder or let the assistant do it.
+Python 3.10+ runs the ranking. Rendering needs FFmpeg with libx264 and ffprobe. Run these commands in the repository folder or let the assistant do it.
 
     python3 scripts/start.py check
     python3 scripts/start.py rank example/shorts.csv
