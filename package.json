@@ -1,0 +1,8 @@
+{
+  "name": "ai-short-video-workflow",
+  "private": true,
+  "devDependencies": {
+    "hyperframes": "0.10.2",
+    "lucide-static": "1.84.0"
+  }
+}

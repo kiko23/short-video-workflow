@@ -1,0 +1,185 @@
+/* ==========================================================================
+   Short video starter · design tokens
+   Single source of truth for every graphic, caption and component.
+   Values are in VIDEO pixels for a 1080×1920 (9:16) canvas.
+   A 1920×1080 (16:9) canvas sets data-format="landscape" on its root and the
+   overrides at the bottom rescale type and safe areas.
+   Never hard-code a value a token covers.
+   ========================================================================== */
+
+/* ---------- Fonts (files live in ./fonts) ---------- */
+
+
+
+
+
+:root {
+  /* ---------- Colour: base ---------- */
+  --ink-950: #0a0a0b;          /* deepest: vignette, letterbox            */
+  --ink-900: #111111;          /* DEFAULT background (graphite)           */
+  --ink-850: #17171a;          /* raised surface: cards on graphite       */
+  --ink-800: #1e1e22;          /* raised surface 2: nested cards, inputs  */
+  --ink-700: #2a2a30;          /* strokes, dividers, track of a slider    */
+  --ink-500: #55555d;          /* disabled, faint grid lines              */
+  --ink-300: #a3a3aa;          /* secondary text on graphite (7.5:1)      */
+  --paper:   #f4f4f0;          /* primary text on graphite; light cards   */
+  --paper-2: #e6e6e0;          /* secondary surface on light cards        */
+
+  /* ---------- Colour: brand ---------- */
+  --lime:      #c6ff00;        /* LEAD. highlights, active word, CTAs     */
+  --lime-deep: #a8d900;        /* lime pressed / lime on light surfaces (fill only) */
+  --blue:      #0066ff;        /* support. surfaces with paper text       */
+  --blue-text: #4d94ff;        /* blue as TEXT on graphite (6.3:1)        */
+  --red:       #ff2d2d;        /* alerts, errors, fraud only              */
+
+  /* Tinted chips: faint fill + light text of the same hue. No dots.
+     Contrast measured on the tint: red 7.0, blue 7.4, lime 9.9, neutral 10.3 */
+  --tint-red:    #3c1616;  --tint-red-text:  #ff8a8a;
+  --tint-blue:   #0e203c;  --tint-blue-text: #7fb0ff;
+  --tint-lime:   #323c0e;  --tint-lime-text: #c6ff00;
+  --tint-paper:  #3a3a39;  --tint-paper-text:#f4f4f0;
+  --aurora: linear-gradient(120deg, #0066ff 0%, #7a5cff 45%, #ff4fa3 100%);
+                               /* rare hero moments only (≤1 per video)   */
+
+  /* ---------- Colour: roles ---------- */
+  --bg:            var(--ink-900);
+  --surface:       var(--ink-850);
+  --surface-2:     var(--ink-800);
+  --stroke:        rgba(244, 244, 240, 0.12);
+  --stroke-strong: rgba(244, 244, 240, 0.24);
+  --text:          var(--paper);
+  --text-muted:    var(--ink-300);
+  --on-lime:       var(--ink-900);   /* text ON lime is always graphite      */
+  --on-blue:       #ffffff;          /* text ON blue: white, ≥ 32px          */
+  --accent:        var(--lime);
+  --success:       var(--lime);
+  --danger:        var(--red);
+  --scrim: linear-gradient(to top, rgba(10,10,11,0.78) 0%, rgba(10,10,11,0) 100%);
+                               /* behind captions over footage. NOT blur. */
+
+  /* ---------- Glass (v0.3, Dec 1, 2026: user asked for lighter, glassy cards) ---------- */
+  /* Glass only sits on the stage (graphite + light field), where backdrop blur has
+     something designed to blur. Never glass over raw footage: Edits can't blur it. */
+  --glass-fill:     rgba(244, 244, 240, 0.07);
+  --glass-fill-2:   rgba(244, 244, 240, 0.12);  /* chips on a glass card          */
+  --glass-stroke:   rgba(244, 244, 240, 0.16);
+  --glass-rim:      linear-gradient(180deg, rgba(255,255,255,0.34), rgba(255,255,255,0.04) 40%);
+                                                /* 1px light catching the top edge */
+  --glass-blur:     blur(28px) saturate(1.4);
+
+  /* ---------- Paper stage (v0.4, Dec 5, 2026: matched to the user's 7 reference videos) ----------
+     The dark graphite glass stage read heavy and dated next to the references. Graphic
+     blocks now sit on light paper with a faint grid; cards are white sheets with a soft
+     shadow; ink text, lime only as a marker/box BEHIND ink (never lime text on paper). */
+  --stage-bg:       #f0eeec;                    /* paper (sampled from the references) */
+  --stage-grid:     rgba(17, 17, 17, 0.055);    /* faint grid, 90px cells           */
+  --stage-grid-size: 90px;
+  --stage-rim:      rgba(17, 17, 17, 0);        /* no rim: the window edge is clean  */
+  --sheet:          #ffffff;                    /* card on paper                    */
+  --sheet-ink:      #111111;
+  --sheet-muted:    #6b6b70;                    /* secondary text on a sheet (5.3:1) */
+  --sheet-line:     #ececea;                    /* row dividers on a sheet          */
+  --sheet-shadow:   0 18px 48px rgba(17, 17, 17, 0.10), 0 2px 6px rgba(17, 17, 17, 0.06);
+                    /* the one shadow in the system: sheets on paper only        */
+  --font-accent:    "Instrument Serif", Georgia, serif;   /* italic accents only  */
+
+  /* ---------- Split layout (face-safe graphics) ---------- */
+  /* Graphics never cover the face. During a block the footage scales into a rounded
+     window in the lower half (Edits keyframes); the paper fills the rest, the card sits
+     above the seam, and captions move to the seam as ink with a lime word box.
+     Footage pose in Edits units for the Dec 5 phone close-up (full pose x .75284,
+     y .5, scale 3.16049): split x .6568, y .7807, scale 1.9595 (0.62 of full). */
+  --split-scale: 0.62;
+  --split-y:     0.7807;
+  --split-window-top: 960px;   /* window top edge on the 1080x1920 frame   */
+  --split-window-x: 72px;      /* window left/right inset from the canvas  */
+  --split-window-inset: 12px;
+  --split-window-radius: 44px; /* window corner radius                     */
+  --split-caption-y: 0.455;    /* caption centre during a block (seam)     */
+  --split-card-h: 570px;       /* card area: safe-top down to above the seam caption */
+  --d-split: 600ms;            /* stage in/out = footage move, power2.inOut */
+
+  /* ---------- Type families ---------- */
+  --font-display: "Clash Display", "Cabinet Grotesk", system-ui, sans-serif;
+  --font-text:    "Cabinet Grotesk", "Inter", system-ui, sans-serif;
+  --font-mono:    "Azeret Mono", ui-monospace, "SF Mono", monospace;
+
+  /* ---------- Type scale (9:16, 1080 wide) ---------- */
+  /*           size     line    tracking   weight  family   */
+  --fs-hero:    176px;  --lh-hero:    0.9;  --tr-hero:    -0.035em; --fw-hero:    600;
+  --fs-display: 128px;  --lh-display: 0.94; --tr-display: -0.03em;  --fw-display: 600;
+  --fs-title:    88px;  --lh-title:   1.0;  --tr-title:   -0.02em;  --fw-title:   500;
+  --fs-heading:  60px;  --lh-heading: 1.08; --tr-heading: -0.01em;  --fw-heading: 500;
+  --fs-caption:  64px;  --lh-caption: 1.1;  --tr-caption: -0.005em; --fw-caption: 800;
+  --fs-body:     40px;  --lh-body:    1.3;  --tr-body:     0;       --fw-body:    500;
+  --fs-ui:       32px;  --lh-ui:      1.25; --tr-ui:       0;       --fw-ui:      600;
+  --fs-label:    30px;  --lh-label:   1.2;  --tr-label:    0;       --fw-label:   700;
+                /* label = small sentence-case Cabinet. Never all caps, never brackets. */
+  --tr-mono:    -0.02em;  /* Azeret is wide; tighten it. Mono is for codes only. */
+  --fs-stat:    220px;  --lh-stat:    0.86; --tr-stat:    -0.04em;  --fw-stat:    600;
+
+  /* ---------- Space (8px grid) ---------- */
+  --s-1: 8px;  --s-2: 16px; --s-3: 24px; --s-4: 32px; --s-5: 48px;
+  --s-6: 64px; --s-7: 96px; --s-8: 128px; --s-9: 192px;
+
+  /* ---------- Safe areas (Instagram UI, 1080×1920) ---------- */
+  --safe-top:    240px;   /* clear of the Instagram top bar                  */
+  --safe-bottom: 420px;   /* clear of caption, audio row and username    */
+  --safe-left:    72px;
+  --safe-right:  168px;   /* clear of the like/comment/share column      */
+  --caption-y:   560px;   /* caption baseline, measured up from bottom   */
+
+  /* ---------- Shape ---------- */
+  --r-xs: 12px;   /* chips, small inputs           */
+  --r-s:  20px;   /* buttons, list rows            */
+  --r-m:  32px;   /* cards, widgets                */
+  --r-l:  56px;   /* panels, phone screen          */
+  --r-pill: 999px;
+  --stroke-w: 2px;
+
+  /* No drop shadows, ever. Depth comes from surface steps, strokes and light. */
+  --shadow: none;
+  --emission-lime: 0 0 0 2px rgba(198,255,0,0.9), 0 0 64px rgba(198,255,0,0.28);
+                         /* glow = light emitted BY a lime element, used on
+                            at most one element on screen at a time          */
+
+  /* ---------- Motion ---------- */
+  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);     /* entrances (expo out)   */
+  --ease-in:     cubic-bezier(0.7, 0, 0.84, 0);     /* exits                  */
+  --ease-inout:  cubic-bezier(0.65, 0, 0.35, 1);    /* camera moves, morphs   */
+  --ease-pop:    cubic-bezier(0.34, 1.56, 0.64, 1); /* pills, stickers (overshoot) */
+  /* GSAP equivalents: expo.out · expo.in · power3.inOut · back.out(1.7) */
+
+  --d-micro:   160ms;   /* hover, press, cursor click                   */
+  --d-fast:    280ms;   /* pills, chips, highlight sweep                */
+  --d-base:    480ms;   /* text and card entrances                      */
+  --d-slow:    800ms;   /* panel moves, exploded-view separation        */
+  --d-camera: 2400ms;   /* slow camera drift across a 3D UI             */
+  --stagger-word: 70ms;
+  --stagger-item: 90ms;
+  --rise: 48px;         /* entrance travel for text and cards           */
+
+  /* ---------- 3D ---------- */
+  --persp: 2400px;
+  --tilt-x: 22deg;      /* exploded view: lean back                     */
+  --tilt-z: -14deg;     /* exploded view: turn                          */
+  --layer-gap: 140px;   /* exploded view: Z distance between layers     */
+}
+
+/* ---------- 16:9 (1920×1080) overrides ---------- */
+[data-format="landscape"] {
+  --fs-hero:    152px;
+  --fs-display: 112px;
+  --fs-title:    76px;
+  --fs-heading:  52px;
+  --fs-caption:  52px;
+  --fs-body:     34px;
+  --fs-ui:       28px;
+  --fs-label:    26px;
+  --fs-stat:    200px;
+  --safe-top:     96px;   /* YouTube 5% title-safe                       */
+  --safe-bottom: 120px;
+  --safe-left:   144px;
+  --safe-right:  144px;
+  --caption-y:   150px;
+}

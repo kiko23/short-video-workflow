@@ -1,0 +1,7 @@
+{
+  "_doc": "Names and words the speaker uses that Whisper gets wrong. Transcription is always locked to the project's language (never auto-detect). 'hint' goes to Whisper as a vocabulary prompt; 'replace' fixes what it still mishears (case-insensitive, whole words, multi-word OK) in the transcript and captions; 'keep' are non-English words to leave as spoken.",
+  "language": "en",
+  "hint": [],
+  "keep": [],
+  "replace": {}
+}

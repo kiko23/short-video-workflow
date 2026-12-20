@@ -1,0 +1,7 @@
+.DS_Store
+__pycache__/
+*.pyc
+.venvs/
+node_modules/
+projects/*/videos/
+*.env
